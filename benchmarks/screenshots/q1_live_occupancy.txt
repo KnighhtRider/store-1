@@ -1,0 +1,14 @@
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=9.20..9.21 rows=1 width=8) (actual time=1.064..1.065 rows=1 loops=1)
+   Buffers: shared hit=46
+   ->  Index Only Scan using idx_checkins_live_occupancy on checkins  (cost=0.28..9.08 rows=46 width=0) (actual time=0.229..0.999 rows=303 loops=1)
+         Index Cond: (gym_id = '3cdf5261-4a2a-40c2-9245-52208b12d466'::uuid)
+         Heap Fetches: 470
+         Buffers: shared hit=46
+ Planning:
+   Buffers: shared hit=128
+ Planning Time: 12.697 ms
+ Execution Time: 1.270 ms
+(10 rows)
+

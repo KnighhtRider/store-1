@@ -1,0 +1,17 @@
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=156.64..156.65 rows=1 width=32) (actual time=0.872..0.884 rows=1 loops=1)
+   Buffers: shared hit=27
+   ->  Bitmap Heap Scan on payments  (cost=15.79..155.78 rows=342 width=5) (actual time=0.162..0.677 rows=314 loops=1)
+         Recheck Cond: ((gym_id = '3cdf5261-4a2a-40c2-9245-52208b12d466'::uuid) AND (paid_at >= CURRENT_DATE))
+         Heap Blocks: exact=24
+         Buffers: shared hit=27
+         ->  Bitmap Index Scan on idx_payments_gym_date  (cost=0.00..15.71 rows=342 width=0) (actual time=0.127..0.127 rows=314 loops=1)
+               Index Cond: ((gym_id = '3cdf5261-4a2a-40c2-9245-52208b12d466'::uuid) AND (paid_at >= CURRENT_DATE))
+               Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=129
+ Planning Time: 4.724 ms
+ Execution Time: 1.109 ms
+(13 rows)
+

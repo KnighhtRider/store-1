@@ -1,0 +1,20 @@
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=313.96..313.98 rows=10 width=48) (actual time=31.552..31.577 rows=10 loops=1)
+   Sort Key: (sum(amount)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=137
+   ->  HashAggregate  (cost=313.67..313.79 rows=10 width=48) (actual time=31.364..31.373 rows=10 loops=1)
+         Group Key: gym_id
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=134
+         ->  Seq Scan on payments  (cost=0.00..289.91 rows=4752 width=21) (actual time=0.035..27.365 rows=4788 loops=1)
+               Filter: (paid_at >= (now() - '30 days'::interval))
+               Rows Removed by Filter: 4136
+               Buffers: shared hit=134
+ Planning:
+   Buffers: shared hit=145
+ Planning Time: 4.356 ms
+ Execution Time: 31.927 ms
+(16 rows)
+

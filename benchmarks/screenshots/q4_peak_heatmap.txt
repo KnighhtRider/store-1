@@ -1,0 +1,15 @@
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on gym_hourly_stats  (cost=4.85..10.77 rows=74 width=32) (actual time=19.711..92.998 rows=74 loops=1)
+   Recheck Cond: (gym_id = '3cdf5261-4a2a-40c2-9245-52208b12d466'::uuid)
+   Heap Blocks: exact=5
+   Buffers: shared hit=7
+   ->  Bitmap Index Scan on gym_hourly_stats_gym_id_day_of_week_hour_of_day_idx  (cost=0.00..4.83 rows=74 width=0) (actual time=14.664..14.664 rows=74 loops=1)
+         Index Cond: (gym_id = '3cdf5261-4a2a-40c2-9245-52208b12d466'::uuid)
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=84
+ Planning Time: 2.605 ms
+ Execution Time: 93.261 ms
+(11 rows)
+

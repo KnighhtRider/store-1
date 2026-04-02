@@ -1,0 +1,16 @@
+                                                  QUERY PLAN                                                  
+--------------------------------------------------------------------------------------------------------------
+ Sort  (cost=23.62..24.20 rows=230 width=146) (actual time=0.174..0.176 rows=1 loops=1)
+   Sort Key: detected_at DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=4
+   ->  Seq Scan on anomalies  (cost=0.00..14.60 rows=230 width=146) (actual time=0.020..0.021 rows=1 loops=1)
+         Filter: (NOT resolved)
+         Rows Removed by Filter: 1
+         Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=114
+ Planning Time: 14.453 ms
+ Execution Time: 0.308 ms
+(12 rows)
+
